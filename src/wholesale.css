@@ -1259,14 +1259,3 @@ svg { flex: 0 0 auto; }
 .fa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
 .fa-logo-preview { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; }
 .dashboard-grid > .section-card, .dashboard-grid > * { align-self: start; }
-
-/* Development-only quick sign-in */
-.dev-signin { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; padding: 13px; border: 1px dashed #d9c48a; border-radius: 12px; background: #fffbef; }
-.dev-signin-title { display: flex; align-items: center; gap: 6px; margin: 0; color: #7a6320; font-size: 11px; font-weight: 700; }
-.dev-signin-title svg { width: 14px; height: 14px; }
-.dev-signin-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.dev-signin-button { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; padding: 8px 10px; border: 1px solid #e6d7a8; border-radius: 10px; color: #4f4216; background: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
-.dev-signin-button:hover:not(:disabled) { background: #fff6dc; }
-.dev-signin-button:disabled { opacity: .6; cursor: default; }
-.dev-signin-button svg { width: 15px; height: 15px; }
-@media (max-width: 430px) { .dev-signin-buttons { grid-template-columns: 1fr; } }
