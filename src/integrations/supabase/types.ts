@@ -284,6 +284,33 @@ export type Database = {
         }
         Relationships: []
       }
+      driver_profiles: {
+        Row: {
+          created_at: string
+          full_name: string
+          phone: string
+          updated_at: string
+          user_id: string
+          vehicle: string
+        }
+        Insert: {
+          created_at?: string
+          full_name: string
+          phone: string
+          updated_at?: string
+          user_id: string
+          vehicle?: string
+        }
+        Update: {
+          created_at?: string
+          full_name?: string
+          phone?: string
+          updated_at?: string
+          user_id?: string
+          vehicle?: string
+        }
+        Relationships: []
+      }
       legacy_user_map: {
         Row: {
           auth_user_id: string | null
@@ -512,12 +539,37 @@ export type Database = {
         }
         Relationships: []
       }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
       cancel_pharmacy_order: { Args: { p_order_id: string }; Returns: Json }
+      complete_driver_registration: {
+        Args: { p_full_name: string; p_phone: string; p_vehicle: string }
+        Returns: undefined
+      }
       complete_pharmacy_registration: {
         Args: {
           p_contact_name: string
@@ -532,9 +584,20 @@ export type Database = {
         Args: { p_cart: Json; p_details: Json }
         Returns: Json
       }
+      driver_complete_delivery: {
+        Args: { p_method: string; p_order_id: string; p_paid_cents: number }
+        Returns: undefined
+      }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "company" | "pharmacy" | "driver"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -661,6 +724,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["company", "pharmacy", "driver"],
+    },
   },
 } as const

@@ -243,3 +243,8 @@
   body:has(.cash-receipt-modal) .cash-receipt-modal { position: absolute; inset: 0; width: 100%; max-width: none; margin: 0; border: 0; box-shadow: none; }
   body:has(.cash-receipt-modal) .modal-head button, body:has(.cash-receipt-modal) .receipt-actions { display: none !important; }
 }
+
+.driver-real { max-width: 720px; margin: 0 auto; padding: 16px; display: grid; gap: 12px; }
+.driver-real header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.driver-real article { display: grid; gap: 8px; }
+.driver-real input { width: 100%; }

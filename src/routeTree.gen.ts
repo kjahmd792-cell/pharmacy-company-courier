@@ -22,6 +22,7 @@ import { Route as CompanyJoinRouteImport } from './routes/company.join'
 import { Route as CompanySignInRouteImport } from './routes/company.sign-in'
 import { Route as CompanySignUpRouteImport } from './routes/company.sign-up'
 import { Route as PharmacyIndexRouteImport } from './routes/pharmacy.index'
+import { Route as AuthenticatedDriverPortalRouteImport } from './routes/_authenticated/driver.portal'
 import { Route as AuthenticatedPharmacyPortalRouteImport } from './routes/_authenticated/pharmacy.portal'
 
 const IndexRoute = IndexRouteImport.update({
@@ -89,6 +90,12 @@ const PharmacyIndexRoute = PharmacyIndexRouteImport.update({
   path: '/pharmacy/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedDriverPortalRoute =
+  AuthenticatedDriverPortalRouteImport.update({
+    id: '/driver/portal',
+    path: '/driver/portal',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedPharmacyPortalRoute =
   AuthenticatedPharmacyPortalRouteImport.update({
     id: '/pharmacy/portal',
@@ -109,6 +116,7 @@ export interface FileRoutesByFullPath {
   '/company/sign-up': typeof CompanySignUpRoute
   '/company/': typeof CompanyIndexRoute
   '/pharmacy/': typeof PharmacyIndexRoute
+  '/driver/portal': typeof AuthenticatedDriverPortalRoute
   '/pharmacy/portal': typeof AuthenticatedPharmacyPortalRoute
 }
 export interface FileRoutesByTo {
@@ -124,6 +132,7 @@ export interface FileRoutesByTo {
   '/company/sign-up': typeof CompanySignUpRoute
   '/company': typeof CompanyIndexRoute
   '/pharmacy': typeof PharmacyIndexRoute
+  '/driver/portal': typeof AuthenticatedDriverPortalRoute
   '/pharmacy/portal': typeof AuthenticatedPharmacyPortalRoute
 }
 export interface FileRoutesById {
@@ -141,6 +150,7 @@ export interface FileRoutesById {
   '/company/sign-up': typeof CompanySignUpRoute
   '/company/': typeof CompanyIndexRoute
   '/pharmacy/': typeof PharmacyIndexRoute
+  '/_authenticated/driver/portal': typeof AuthenticatedDriverPortalRoute
   '/_authenticated/pharmacy/portal': typeof AuthenticatedPharmacyPortalRoute
 }
 export interface FileRouteTypes {
@@ -158,6 +168,7 @@ export interface FileRouteTypes {
     | '/company/sign-up'
     | '/company/'
     | '/pharmacy/'
+    | '/driver/portal'
     | '/pharmacy/portal'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -173,6 +184,7 @@ export interface FileRouteTypes {
     | '/company/sign-up'
     | '/company'
     | '/pharmacy'
+    | '/driver/portal'
     | '/pharmacy/portal'
   id:
     | '__root__'
@@ -189,6 +201,7 @@ export interface FileRouteTypes {
     | '/company/sign-up'
     | '/company/'
     | '/pharmacy/'
+    | '/_authenticated/driver/portal'
     | '/_authenticated/pharmacy/portal'
   fileRoutesById: FileRoutesById
 }
@@ -300,6 +313,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PharmacyIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/driver/portal': {
+      id: '/_authenticated/driver/portal'
+      path: '/driver/portal'
+      fullPath: '/driver/portal'
+      preLoaderRoute: typeof AuthenticatedDriverPortalRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/pharmacy/portal': {
       id: '/_authenticated/pharmacy/portal'
       path: '/pharmacy/portal'
@@ -312,12 +332,14 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedCompleteRegistrationRoute: typeof AuthenticatedCompleteRegistrationRoute
+  AuthenticatedDriverPortalRoute: typeof AuthenticatedDriverPortalRoute
   AuthenticatedPharmacyPortalRoute: typeof AuthenticatedPharmacyPortalRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedCompleteRegistrationRoute:
     AuthenticatedCompleteRegistrationRoute,
+  AuthenticatedDriverPortalRoute: AuthenticatedDriverPortalRoute,
   AuthenticatedPharmacyPortalRoute: AuthenticatedPharmacyPortalRoute,
 }
 
