@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
-import { buildStatement, cartPricing, discountedPrice, driverDaySummary, offerForProduct, timelineIndex } from "@/components/wholesale/portal-logic"
-import type { Invoice, Order } from "@/components/wholesale/types"
+import { buildStatement, cartPricing, discountedPrice, driverDaySummary, offerForProduct, timelineIndex } from "@/components/wholesale/pharmacy/portal-logic"
+import type { Invoice, Order } from "@/components/wholesale/shared/types"
 
 const invoice = (id: string, total: number, paidAmount: number, issuedAt: string): Invoice => ({ id, orderId: id.replace("INV", "ORD"), pharmacy: "ص", issuedAt, total, paidAmount, paymentMethod: "نقدًا" })
 const order = (id: string, patch: Partial<Order>): Order => ({ id, pharmacy: "ص", pharmacyPhone: "", region: "", items: [], total: 100, orderStatus: "out_for_delivery", deliveryStatus: "on_way", paymentStatus: "unpaid", paymentMethod: "نقدًا", paidAmount: 0, assignedTo: "d", createdAt: "", invoiceId: null, ...patch })
@@ -14,7 +14,7 @@ describe("catalog offers", () => {
     expect(discountedPrice(80, 15)).toBe(68)
   })
   it("activates a product offer only when the cart reaches its minimum", () => {
-    const products = [{ id: "X", price: 100 }, { id: "Y", price: 20 }] as import("@/components/wholesale/types").Product[]
+    const products = [{ id: "X", price: 100 }, { id: "Y", price: 20 }] as import("@/components/wholesale/shared/types").Product[]
     const offers = [{ code: "A", name: "عرض", percent: 15, minimum: 500, productIds: ["X"] }]
     expect(cartPricing([{ productId: "X", quantity: 4 }], products, offers).total).toBe(400)
     const priced = cartPricing([{ productId: "X", quantity: 4 }, { productId: "Y", quantity: 5 }], products, offers)

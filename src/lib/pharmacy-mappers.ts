@@ -1,4 +1,4 @@
-import type { DeliveryProof, DeliveryStatus, Order, OrderStatus, PaymentStatus, Product } from "@/components/wholesale/types"
+import type { DeliveryProof, DeliveryStatus, Order, OrderStatus, PaymentStatus, Product } from "@/components/wholesale/shared/types"
 import type { Tables } from "@/integrations/supabase/types"
 
 type StoredOrderItem = { productId: string; name: string; quantity: number; unitPriceCents: number }

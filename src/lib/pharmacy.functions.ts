@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start"
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware"
 import type { Json } from "@/integrations/supabase/types"
-import type { CartLine, CheckoutDetails, Order, Pharmacy, Product } from "@/components/wholesale/types"
+import type { CartLine, CheckoutDetails, Order, Pharmacy, Product } from "@/components/wholesale/shared/types"
 import { mapOrder, mapProduct, pharmacyErrorMessage, type OrderRow } from "./pharmacy-mappers"
 
 export type PharmacyRegistrationInput = {

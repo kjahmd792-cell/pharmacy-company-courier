@@ -37,3 +37,4 @@ use the editor.
 - Imported users get accounts without passwords and claim them via the forgot-password email flow. Why: old password hashes are never migrated; email ownership is proven by the reset link.
 - The company/driver/pharmacy demo views (`WholesaleApp`) keep all state in memory and the delivery OTP in localStorage, as in the source. Why: they are a sales demo, not persisted features.
 - App styling is plain CSS classes in `src/wholesale.css` imported by `src/styles.css`; shadcn tokens in `src/styles.css` mirror that palette. Why: keeps visual parity with the original app.
+- Wholesale demo code is grouped by app under `src/components/wholesale/{company,pharmacy,driver,shared}/`, imported via `@/components/wholesale/<group>/<file>`; `wholesale-app.tsx` stays at the root as the shell. Why: keeps each app's code separate and easy to find.

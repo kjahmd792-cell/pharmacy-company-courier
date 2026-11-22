@@ -1,6 +1,6 @@
 import { createFileRoute, redirect } from "@tanstack/react-router"
 import { useSuspenseQuery } from "@tanstack/react-query"
-import { PharmacyPortal } from "@/components/wholesale/pharmacy-portal"
+import { PharmacyPortal } from "@/components/wholesale/pharmacy/pharmacy-portal"
 import { portalQueryOptions } from "@/lib/pharmacy-queries"
 
 export const Route = createFileRoute("/_authenticated/pharmacy/portal")({

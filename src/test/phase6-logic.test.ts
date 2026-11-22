@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { adjustedStock, custodyShortfall, netProfit, stockVariance, treasuryBalance, verifyTotp } from "@/components/wholesale/phase6-logic"
+import { adjustedStock, custodyShortfall, netProfit, stockVariance, treasuryBalance, verifyTotp } from "@/components/wholesale/company/phase6-logic"
 
 describe("phase 6 logic", () => {
   it("stock take variance counts damaged items as physically present", () => {
