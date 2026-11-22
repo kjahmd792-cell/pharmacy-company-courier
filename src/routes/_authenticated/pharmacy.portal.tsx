@@ -2,12 +2,9 @@ import { createFileRoute, redirect } from "@tanstack/react-router"
 import { useSuspenseQuery } from "@tanstack/react-query"
 import { PharmacyPortal } from "@/components/wholesale/pharmacy/pharmacy-portal"
 import { portalQueryOptions } from "@/lib/pharmacy-queries"
-import { getMyRoles } from "@/lib/driver.functions"
 
 export const Route = createFileRoute("/_authenticated/pharmacy/portal")({
   loader: async ({ context }) => {
-    const roles = await getMyRoles()
-    if (roles.includes("driver")) throw redirect({ to: "/driver/portal" })
     const data = await context.queryClient.ensureQueryData(portalQueryOptions())
     if (!data.profile) throw redirect({ to: "/complete-registration" })
   },
