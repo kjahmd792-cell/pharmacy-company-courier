@@ -5,6 +5,7 @@ import { useQueryClient } from "@tanstack/react-query"
 import { useServerFn } from "@tanstack/react-start"
 import { ArrowLeft, CheckCircle2, LockKeyhole, MailCheck, PackageCheck, Pill, ShieldCheck, Store } from "lucide-react"
 import { supabase } from "@/integrations/supabase/client"
+import { DevQuickSignIn } from "@/components/dev-quick-sign-in"
 import { completePharmacyRegistration, type PharmacyRegistrationInput } from "@/lib/pharmacy.functions"
 
 type AuthMode = "sign-in" | "sign-up" | "complete-registration"
@@ -200,6 +201,8 @@ export function AuthForm({ mode, redirectTo = "/pharmacy/portal", accountType = 
             {isSignIn && <p className="auth-forgot"><Link to="/forgot-password">نسيت كلمة المرور؟ أو لديك حساب من المنصة السابقة؟</Link></p>}
           </form>
           )}
+
+          {isSignIn && !isCompanyAccount && <DevQuickSignIn />}
 
           {!isCompleting && (
             <>
