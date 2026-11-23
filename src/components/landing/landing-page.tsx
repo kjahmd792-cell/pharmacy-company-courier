@@ -60,7 +60,7 @@ export function LandingPage() {
         </Link>
         <nav className="landing-nav-actions" aria-label="روابط سريعة">
           <Link className="landing-link" to="/company/sign-in">الحسابات التجريبية</Link>
-          <Link className="landing-link" to="/sign-in">دخول الصيدليات</Link>
+          <Link className="landing-link" to="/pharmacy">دخول الصيدليات</Link>
           <Link className="landing-cta small" to="/company" search={{ role: "owner", tour: true }}>ابدأ العرض <ArrowLeft aria-hidden="true" /></Link>
         </nav>
       </header>
@@ -72,7 +72,7 @@ export function LandingPage() {
           <p>تربط شركتك بالصيدليات والمندوبين في مسار واحد واضح: من الطلب حتى الفاتورة، مع تتبع الصلاحية وتأكيد التسليم برمز تحقق.</p>
           <div className="landing-hero-actions">
             <Link className="landing-cta" to="/company" search={{ role: "owner", tour: true }}><PlayCircle aria-hidden="true" /> ابدأ العرض التجريبي</Link>
-            <Link className="landing-ghost" to="/sign-up">تسجيل صيدلية</Link>
+            <Link className="landing-ghost" to="/pharmacy">تسجيل صيدلية</Link>
           </div>
           <dl className="landing-stats">
             {stats.map((stat) => <div key={stat.label}><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}

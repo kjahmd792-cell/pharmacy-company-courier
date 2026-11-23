@@ -34,7 +34,6 @@ use the editor.
 - Pharmacy writes (profile save, order create, order cancel) go through SECURITY DEFINER SQL functions called from `src/lib/pharmacy.functions.ts`; pharmacy tables only grant SELECT to signed-in users. Why: stock reservation must be atomic and users must not edit stock or totals directly.
 - New pharmacy accounts get their catalog copied from `public.pharmacy_catalog_seed`. Why: preserves the original per-account catalog behavior without client-supplied products.
 - Company-workspace tables and `legacy_user_map` are server-only (RLS on, no policies). Why: they hold imported records from the original platform and the company UI is still a browser-only demo.
-- Imported users get accounts without passwords and claim them via the forgot-password email flow. Why: old password hashes are never migrated; email ownership is proven by the reset link.
 - The company/driver/pharmacy demo views (`WholesaleApp`) keep all state in memory and the delivery OTP in localStorage, as in the source. Why: they are a sales demo, not persisted features.
 - App styling is plain CSS classes in `src/wholesale.css` imported by `src/styles.css`; shadcn tokens in `src/styles.css` mirror that palette. Why: keeps visual parity with the original app.
 - Wholesale demo code is grouped by app under `src/components/wholesale/{company,pharmacy,driver,shared}/`, imported via `@/components/wholesale/<group>/<file>`; `wholesale-app.tsx` stays at the root as the shell. Why: keeps each app's code separate and easy to find.
