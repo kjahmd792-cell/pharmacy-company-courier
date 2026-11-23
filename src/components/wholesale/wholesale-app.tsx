@@ -1,6 +1,11 @@
 
 import { Fragment, useMemo, useState } from "react"
-import { Link } from "@tanstack/react-router"
+import { Link, useNavigate } from "@tanstack/react-router"
+import { useQueryClient } from "@tanstack/react-query"
+import { LogOut } from "lucide-react"
+import { supabase } from "@/integrations/supabase/client"
+import type { Account } from "@/lib/account.functions"
+import { CompanyInvitesPanel } from "@/components/wholesale/company/company-invites-panel"
 import {
   Activity,
   Archive,
@@ -72,7 +77,7 @@ import type { CartLine, CheckoutDetails, DeliveryEvidence, DeliveryStatus, Invoi
 export type DemoRole = "owner" | "inventory" | "orders" | "dispatcher" | "driver" | "pharmacy"
 type Tab = "overview" | "archive" | "orders" | "inventory" | "pharmacies" | "deliveries" | "invoices" | "reports" | "team" | "branches" | "offers" | "settings" | "expiry" | "returns" | "suppliers" | "credit" | "integrations" | "activity" | "assistant" | "security" | "stocktake" | "live" | "pos" | "fleet" | "livemap" | "custody" | "treasury" | "expenses" | "home" | "catalog" | "cart" | "favorites" | "tracking" | "support" | "statement" | "account"
 type InitialRole = "company" | "driver" | "pharmacy"
-type Props = { initialRole: InitialRole; initialDemoRole?: DemoRole; startTour?: boolean | undefined }
+type Props = { initialRole: InitialRole; initialDemoRole?: DemoRole; startTour?: boolean | undefined; account?: Account }
 
 type NavItem = { id: Tab; label: string; icon: LucideIcon; badge?: string; group?: string }
 
@@ -181,7 +186,16 @@ const pageCopy: Record<Tab, { title: string; subtitle: string }> = {
 
 const startTab = (role: DemoRole): Tab => role === "driver" ? "deliveries" : role === "pharmacy" ? "home" : role === "inventory" ? "inventory" : role === "orders" ? "orders" : role === "dispatcher" ? "deliveries" : "overview"
 
-export function WholesaleApp({ initialRole, initialDemoRole }: Props) {
+export function WholesaleApp({ initialRole, initialDemoRole, account }: Props) {
+  const navigate = useNavigate()
+  const queryClient = useQueryClient()
+  const accountTitle = !account ? "شركة الشاعر · عرض تجريبي" : account.kind === "company" || account.kind === "driver" ? account.companyName : account.kind === "pharmacy" ? account.name : ""
+  async function signOut() {
+    await queryClient.cancelQueries()
+    queryClient.clear()
+    await supabase.auth.signOut()
+    navigate({ to: "/sign-in", replace: true })
+  }
   const [activeRole, setActiveRole] = useState<DemoRole>(() => initialDemoRole ?? (initialRole === "company" ? "owner" : initialRole))
   const [tab, setTab] = useState<Tab>(() => startTab(initialDemoRole ?? (initialRole === "company" ? "owner" : initialRole)))
   const [orders, setOrders] = useState<Order[]>(() => demoOrders.map((order) => ({ ...order, items: order.items.map((item) => ({ ...item })), deliveryProof: order.deliveryProof ? { ...order.deliveryProof } : undefined })))
@@ -239,6 +253,7 @@ export function WholesaleApp({ initialRole, initialDemoRole }: Props) {
   }
 
   function switchRole(role: DemoRole) {
+    if (account) return
     setActiveRole(role)
     setTab(startTab(role))
     setFeedback("")
@@ -568,7 +583,7 @@ export function WholesaleApp({ initialRole, initialDemoRole }: Props) {
     if (tab === "invoices") return <InvoicesView invoices={invoices} orders={orders} />
     if (tab === "reports") return <ReportsView orders={orders} invoices={invoices} products={products} />
     if (tab === "archive") return <ArchiveView orders={[...orders, ...demoArchiveOrders]} pharmacies={pharmacies} agents={demoDeliveryAgents} />
-    if (tab === "team") return <CompanyTeamView />
+    if (tab === "team") return <>{account?.kind === "company" && account.memberRole === "owner" && <CompanyInvitesPanel />}<CompanyTeamView /></>
     if (tab === "branches") return <BranchesView />
     if (tab === "offers") return <OffersView />
     if (tab === "expiry") return <ExpiryView batches={batches} products={products} onAction={batchAction} />
@@ -618,16 +633,16 @@ export function WholesaleApp({ initialRole, initialDemoRole }: Props) {
         </Link>
         <div className="workspace-switcher">
           <span className="workspace-icon">{isCompany ? <Building2 aria-hidden="true" /> : isDriver ? <Truck aria-hidden="true" /> : <Store aria-hidden="true" />}</span>
-          <span><small>{isCompany ? "مساحة الشركة" : isDriver ? "حساب المندوب" : "حساب الصيدلية"}</small><strong>شركة الشاعر · عرض تجريبي</strong></span>
+          <span><small>{isCompany ? "مساحة الشركة" : isDriver ? "حساب المندوب" : "حساب الصيدلية"}</small><strong>{accountTitle}</strong></span>
         </div>
-        <div className="demo-role-control">
+        {!account && <div className="demo-role-control">
           <label htmlFor="demo-role-switch">تبديل واجهة العرض</label>
           <select id="demo-role-switch" value={activeRole} onChange={(event) => switchRole(event.target.value as DemoRole)}>
             <optgroup label="فريق الشركة"><option value="owner">مالك الشركة</option><option value="inventory">مسؤول المخزون</option><option value="orders">مسؤول الطلبات</option><option value="dispatcher">مسؤول التوصيل</option></optgroup>
             <optgroup label="واجهات العملاء"><option value="driver">مندوب التوصيل</option><option value="pharmacy">حساب الصيدلية</option></optgroup>
           </select>
           <small>{roleLabels[activeRole]} · دخول تجريبي سريع</small>
-        </div>
+        </div>}
         <nav className="side-nav" aria-label="التنقل الرئيسي">
           {!isCompany && <span className="nav-caption">{isDriver ? "مسار التوصيل" : "مساحة الصيدلية"}</span>}
           {navItems.map((item, index) => {
@@ -640,16 +655,21 @@ export function WholesaleApp({ initialRole, initialDemoRole }: Props) {
           })}
         </nav>
         <div className="sidebar-bottom">
-          <Link className="demo-login-shortcut" to="/company/sign-in"><Users aria-hidden="true" /><span><strong>حسابات تجريبية</strong><small>دخول سريع لكل الواجهات</small></span></Link>
+          {account ? <>
+            <div className="user-mini"><span className="user-avatar" aria-hidden="true">{(account.email || "?").slice(0, 1).toUpperCase()}</span><span><strong>{roleLabels[activeRole]}</strong><small dir="ltr">{account.email}</small></span></div>
+            <button type="button" className="account-signout" onClick={signOut}><LogOut aria-hidden="true" /> تسجيل الخروج</button>
+          </> : <>
+          <Link className="demo-login-shortcut" to="/sign-in"><Users aria-hidden="true" /><span><strong>حسابات تجريبية</strong><small>دخول سريع لكل الواجهات</small></span></Link>
           <div className="sidebar-help"><span className="help-icon">i</span><div><strong>نسخة عرض تجريبية</strong><small>التغييرات لا تُحفظ</small></div></div>
           <div className="user-mini demo-user-mini"><span className="user-avatar" aria-hidden="true">{roleLabels[activeRole].slice(0, 1)}</span><span><strong>{roleLabels[activeRole]}</strong><small>demo@alshaer.local</small></span></div>
+          </>}
         </div>
       </aside>
 
       <main className="main-area" id="main">
         <header className="topbar">
           <div className="topbar-title"><span className="eyebrow">الشاعر للتوزيع الدوائي · شركة واحدة</span><h1>{page.title}</h1><p>{page.subtitle}</p></div>
-          <div className="topbar-actions">{isPharmacy && <PharmacyOtpBell pharmacyName={currentPharmacy.name} />}{isCompany && <NotificationCenter items={notifications} readIds={readNotifications} onOpen={openNotification} onMarkAll={() => setReadNotifications(notifications.map((item) => item.id))} />}<span className="count-badge">واجهة تجريبية</span><Link className="subtle-button quick-login-button" to="/company/sign-in">اختيار حساب <Users aria-hidden="true" /></Link></div>
+          <div className="topbar-actions">{isPharmacy && <PharmacyOtpBell pharmacyName={currentPharmacy.name} />}{isCompany && <NotificationCenter items={notifications} readIds={readNotifications} onOpen={openNotification} onMarkAll={() => setReadNotifications(notifications.map((item) => item.id))} />}{!account && <><span className="count-badge">واجهة تجريبية</span><Link className="subtle-button quick-login-button" to="/sign-in">اختيار حساب <Users aria-hidden="true" /></Link></>}</div>
         </header>
         <div className="company-data-notice demo-data-notice" role="note"><span className="company-data-notice-icon">i</span><p><strong>وضع العرض:</strong> البيانات توضيحية، وأي تعديل يظل مؤقتًا داخل هذه الجلسة.</p></div>
         {feedback && <div className="feedback-message" role="status" aria-live="polite"><span>✓</span>{feedback}<button type="button" onClick={() => setFeedback("")} aria-label="إخفاء الإشعار">×</button></div>}
@@ -666,7 +686,7 @@ export function WholesaleApp({ initialRole, initialDemoRole }: Props) {
         </nav>
         {mobileMoreOpen && <Modal title="المزيد من حساب الصيدلية" close={() => setMobileMoreOpen(false)} className="mobile-more-sheet">
           <div className="mobile-more-grid">{pharmacyNavigation.filter((item) => !pharmacyMobilePrimary.includes(item.id)).map((item) => { const Icon = item.icon; return <button key={item.id} type="button" className={tab === item.id ? "active" : ""} onClick={() => openTab(item.id)}><Icon aria-hidden="true" /><span>{item.label}</span></button> })}</div>
-          <label className="mobile-role-switch" htmlFor="mobile-demo-role-switch">تبديل واجهة العرض<select id="mobile-demo-role-switch" value={activeRole} onChange={(event) => switchRole(event.target.value as DemoRole)}><optgroup label="فريق الشركة"><option value="owner">مالك الشركة</option><option value="inventory">مسؤول المخزون</option><option value="orders">مسؤول الطلبات</option><option value="dispatcher">مسؤول التوصيل</option></optgroup><optgroup label="واجهات العملاء"><option value="driver">مندوب التوصيل</option><option value="pharmacy">حساب الصيدلية</option></optgroup></select></label>
+          {account ? <button type="button" className="account-signout" onClick={signOut}><LogOut aria-hidden="true" /> تسجيل الخروج</button> : <label className="mobile-role-switch" htmlFor="mobile-demo-role-switch">تبديل واجهة العرض<select id="mobile-demo-role-switch" value={activeRole} onChange={(event) => switchRole(event.target.value as DemoRole)}><optgroup label="فريق الشركة"><option value="owner">مالك الشركة</option><option value="inventory">مسؤول المخزون</option><option value="orders">مسؤول الطلبات</option><option value="dispatcher">مسؤول التوصيل</option></optgroup><optgroup label="واجهات العملاء"><option value="driver">مندوب التوصيل</option><option value="pharmacy">حساب الصيدلية</option></optgroup></select></label>}
         </Modal>}
       </>}
     </div>

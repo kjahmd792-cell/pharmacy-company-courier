@@ -28,10 +28,10 @@ const stats = [
 ]
 
 const apps = [
-  { title: "تطبيق الشركة", description: "الطلبات والمخزون والفواتير والتقارير في لوحة واحدة.", icon: Building2, tone: "teal", link: { to: "/company", search: { role: "owner" } } as const },
+  { title: "تطبيق الشركة", description: "الطلبات والمخزون والفواتير والتقارير في لوحة واحدة.", icon: Building2, tone: "teal", link: { to: "/company" } as const },
   { title: "بوابة الصيدلية", description: "كتالوج، سلة، متابعة الطلبات، وكشف حساب لحظي.", icon: Store, tone: "rose", link: { to: "/pharmacy" } as const },
   { title: "تطبيق المندوب", description: "مسار اليوم، إثبات التسليم برمز تحقق، وتحصيل نقدي.", icon: Truck, tone: "violet", link: { to: "/driver" } as const },
-  { title: "الإدارة والصلاحيات", description: "أدوار الفريق، الفروع، العروض، والتكاملات.", icon: Users, tone: "amber", link: { to: "/company/sign-in" } as const },
+  { title: "الإدارة والصلاحيات", description: "أدوار الفريق، الفروع، العروض، والتكاملات.", icon: Users, tone: "amber", link: { to: "/company" } as const },
 ]
 
 const steps = [
@@ -59,9 +59,9 @@ export function LandingPage() {
           <span><strong>الشاعر</strong><small>للتوزيع الدوائي</small></span>
         </Link>
         <nav className="landing-nav-actions" aria-label="روابط سريعة">
-          <Link className="landing-link" to="/company/sign-in">الحسابات التجريبية</Link>
-          <Link className="landing-link" to="/pharmacy">دخول الصيدليات</Link>
-          <Link className="landing-cta small" to="/company" search={{ role: "owner", tour: true }}>ابدأ العرض <ArrowLeft aria-hidden="true" /></Link>
+          <Link className="landing-link" to="/sign-in">تسجيل الدخول</Link>
+          <Link className="landing-link" to="/sign-in">دخول الصيدليات</Link>
+          <Link className="landing-cta small" to="/sign-up">ابدأ الآن <ArrowLeft aria-hidden="true" /></Link>
         </nav>
       </header>
 
@@ -71,8 +71,8 @@ export function LandingPage() {
           <h1>منصة واحدة للطلبات والمخزون والتوصيل والتحصيل</h1>
           <p>تربط شركتك بالصيدليات والمندوبين في مسار واحد واضح: من الطلب حتى الفاتورة، مع تتبع الصلاحية وتأكيد التسليم برمز تحقق.</p>
           <div className="landing-hero-actions">
-            <Link className="landing-cta" to="/company" search={{ role: "owner", tour: true }}><PlayCircle aria-hidden="true" /> ابدأ العرض التجريبي</Link>
-            <Link className="landing-ghost" to="/pharmacy">تسجيل صيدلية</Link>
+            <Link className="landing-cta" to="/sign-up"><PlayCircle aria-hidden="true" /> أنشئ حسابك</Link>
+            <Link className="landing-ghost" to="/sign-up">تسجيل صيدلية</Link>
           </div>
           <dl className="landing-stats">
             {stats.map((stat) => <div key={stat.label}><dt>{stat.label}</dt><dd>{stat.value}</dd></div>)}
@@ -137,8 +137,8 @@ export function LandingPage() {
         <h2>شاهد النظام كاملًا خلال 5 دقائق</h2>
         <p>جولة إرشادية تمر بك على لوحة الشركة والصيدلية والمندوب.</p>
         <div className="landing-hero-actions">
-          <Link className="landing-cta" to="/company" search={{ role: "owner", tour: true }}><PlayCircle aria-hidden="true" /> ابدأ الجولة</Link>
-          <Link className="landing-ghost light" to="/company/sign-in">اختيار حساب تجريبي</Link>
+          <Link className="landing-cta" to="/sign-up"><PlayCircle aria-hidden="true" /> أنشئ حسابك</Link>
+          <Link className="landing-ghost light" to="/sign-in">تسجيل الدخول</Link>
         </div>
       </section>
 

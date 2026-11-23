@@ -10,115 +10,158 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as DriverRouteImport } from './routes/driver'
-import { Route as CompanyIndexRouteImport } from './routes/company.index'
-import { Route as CompanyJoinRouteImport } from './routes/company.join'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SignInRouteImport } from './routes/sign-in'
+import { Route as SignUpRouteImport } from './routes/sign-up'
+import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
+import { Route as AuthenticatedCompanyRouteImport } from './routes/_authenticated/company'
+import { Route as AuthenticatedDriverRouteImport } from './routes/_authenticated/driver'
+import { Route as AuthenticatedPharmacyRouteImport } from './routes/_authenticated/pharmacy'
 import { Route as CompanySignInRouteImport } from './routes/company.sign-in'
-import { Route as CompanySignUpRouteImport } from './routes/company.sign-up'
-import { Route as PharmacyIndexRouteImport } from './routes/pharmacy.index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DriverRoute = DriverRouteImport.update({
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignInRoute = SignInRouteImport.update({
+  id: '/sign-in',
+  path: '/sign-in',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignUpRoute = SignUpRouteImport.update({
+  id: '/sign-up',
+  path: '/sign-up',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedCompanyRoute = AuthenticatedCompanyRouteImport.update({
+  id: '/company',
+  path: '/company',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedDriverRoute = AuthenticatedDriverRouteImport.update({
   id: '/driver',
   path: '/driver',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const CompanyIndexRoute = CompanyIndexRouteImport.update({
-  id: '/company/',
-  path: '/company/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CompanyJoinRoute = CompanyJoinRouteImport.update({
-  id: '/company/join',
-  path: '/company/join',
-  getParentRoute: () => rootRouteImport,
+const AuthenticatedPharmacyRoute = AuthenticatedPharmacyRouteImport.update({
+  id: '/pharmacy',
+  path: '/pharmacy',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const CompanySignInRoute = CompanySignInRouteImport.update({
   id: '/company/sign-in',
   path: '/company/sign-in',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CompanySignUpRoute = CompanySignUpRouteImport.update({
-  id: '/company/sign-up',
-  path: '/company/sign-up',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PharmacyIndexRoute = PharmacyIndexRouteImport.update({
-  id: '/pharmacy/',
-  path: '/pharmacy/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/driver': typeof DriverRoute
-  '/company/join': typeof CompanyJoinRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/sign-in': typeof SignInRoute
+  '/sign-up': typeof SignUpRoute
+  '/account': typeof AuthenticatedAccountRoute
+  '/company': typeof AuthenticatedCompanyRoute
+  '/driver': typeof AuthenticatedDriverRoute
+  '/pharmacy': typeof AuthenticatedPharmacyRoute
   '/company/sign-in': typeof CompanySignInRoute
-  '/company/sign-up': typeof CompanySignUpRoute
-  '/company/': typeof CompanyIndexRoute
-  '/pharmacy/': typeof PharmacyIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/driver': typeof DriverRoute
-  '/company/join': typeof CompanyJoinRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/sign-in': typeof SignInRoute
+  '/sign-up': typeof SignUpRoute
+  '/account': typeof AuthenticatedAccountRoute
+  '/company': typeof AuthenticatedCompanyRoute
+  '/driver': typeof AuthenticatedDriverRoute
+  '/pharmacy': typeof AuthenticatedPharmacyRoute
   '/company/sign-in': typeof CompanySignInRoute
-  '/company/sign-up': typeof CompanySignUpRoute
-  '/company': typeof CompanyIndexRoute
-  '/pharmacy': typeof PharmacyIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/driver': typeof DriverRoute
-  '/company/join': typeof CompanyJoinRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/sign-in': typeof SignInRoute
+  '/sign-up': typeof SignUpRoute
+  '/_authenticated/account': typeof AuthenticatedAccountRoute
+  '/_authenticated/company': typeof AuthenticatedCompanyRoute
+  '/_authenticated/driver': typeof AuthenticatedDriverRoute
+  '/_authenticated/pharmacy': typeof AuthenticatedPharmacyRoute
   '/company/sign-in': typeof CompanySignInRoute
-  '/company/sign-up': typeof CompanySignUpRoute
-  '/company/': typeof CompanyIndexRoute
-  '/pharmacy/': typeof PharmacyIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/forgot-password'
+    | '/reset-password'
+    | '/sign-in'
+    | '/sign-up'
+    | '/account'
+    | '/company'
     | '/driver'
-    | '/company/join'
+    | '/pharmacy'
     | '/company/sign-in'
-    | '/company/sign-up'
-    | '/company/'
-    | '/pharmacy/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/driver'
-    | '/company/join'
-    | '/company/sign-in'
-    | '/company/sign-up'
+    | '/forgot-password'
+    | '/reset-password'
+    | '/sign-in'
+    | '/sign-up'
+    | '/account'
     | '/company'
+    | '/driver'
     | '/pharmacy'
+    | '/company/sign-in'
   id:
     | '__root__'
     | '/'
-    | '/driver'
-    | '/company/join'
+    | '/_authenticated'
+    | '/forgot-password'
+    | '/reset-password'
+    | '/sign-in'
+    | '/sign-up'
+    | '/_authenticated/account'
+    | '/_authenticated/company'
+    | '/_authenticated/driver'
+    | '/_authenticated/pharmacy'
     | '/company/sign-in'
-    | '/company/sign-up'
-    | '/company/'
-    | '/pharmacy/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  DriverRoute: typeof DriverRoute
-  CompanyJoinRoute: typeof CompanyJoinRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  SignInRoute: typeof SignInRoute
+  SignUpRoute: typeof SignUpRoute
   CompanySignInRoute: typeof CompanySignInRoute
-  CompanySignUpRoute: typeof CompanySignUpRoute
-  CompanyIndexRoute: typeof CompanyIndexRoute
-  PharmacyIndexRoute: typeof PharmacyIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -130,26 +173,68 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/driver': {
-      id: '/driver'
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sign-in': {
+      id: '/sign-in'
+      path: '/sign-in'
+      fullPath: '/sign-in'
+      preLoaderRoute: typeof SignInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sign-up': {
+      id: '/sign-up'
+      path: '/sign-up'
+      fullPath: '/sign-up'
+      preLoaderRoute: typeof SignUpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/account': {
+      id: '/_authenticated/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AuthenticatedAccountRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/company': {
+      id: '/_authenticated/company'
+      path: '/company'
+      fullPath: '/company'
+      preLoaderRoute: typeof AuthenticatedCompanyRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/driver': {
+      id: '/_authenticated/driver'
       path: '/driver'
       fullPath: '/driver'
-      preLoaderRoute: typeof DriverRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedDriverRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/company/': {
-      id: '/company/'
-      path: '/company'
-      fullPath: '/company/'
-      preLoaderRoute: typeof CompanyIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/company/join': {
-      id: '/company/join'
-      path: '/company/join'
-      fullPath: '/company/join'
-      preLoaderRoute: typeof CompanyJoinRouteImport
-      parentRoute: typeof rootRouteImport
+    '/_authenticated/pharmacy': {
+      id: '/_authenticated/pharmacy'
+      path: '/pharmacy'
+      fullPath: '/pharmacy'
+      preLoaderRoute: typeof AuthenticatedPharmacyRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/company/sign-in': {
       id: '/company/sign-in'
@@ -158,31 +243,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CompanySignInRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/company/sign-up': {
-      id: '/company/sign-up'
-      path: '/company/sign-up'
-      fullPath: '/company/sign-up'
-      preLoaderRoute: typeof CompanySignUpRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pharmacy/': {
-      id: '/pharmacy/'
-      path: '/pharmacy'
-      fullPath: '/pharmacy/'
-      preLoaderRoute: typeof PharmacyIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAccountRoute: typeof AuthenticatedAccountRoute
+  AuthenticatedCompanyRoute: typeof AuthenticatedCompanyRoute
+  AuthenticatedDriverRoute: typeof AuthenticatedDriverRoute
+  AuthenticatedPharmacyRoute: typeof AuthenticatedPharmacyRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAccountRoute: AuthenticatedAccountRoute,
+  AuthenticatedCompanyRoute: AuthenticatedCompanyRoute,
+  AuthenticatedDriverRoute: AuthenticatedDriverRoute,
+  AuthenticatedPharmacyRoute: AuthenticatedPharmacyRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  DriverRoute: DriverRoute,
-  CompanyJoinRoute: CompanyJoinRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  ForgotPasswordRoute: ForgotPasswordRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  SignInRoute: SignInRoute,
+  SignUpRoute: SignUpRoute,
   CompanySignInRoute: CompanySignInRoute,
-  CompanySignUpRoute: CompanySignUpRoute,
-  CompanyIndexRoute: CompanyIndexRoute,
-  PharmacyIndexRoute: PharmacyIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

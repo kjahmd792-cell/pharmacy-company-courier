@@ -1259,3 +1259,23 @@ svg { flex: 0 0 auto; }
 .fa-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
 .fa-logo-preview { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; }
 .dashboard-grid > .section-card, .dashboard-grid > * { align-self: start; }
+
+/* Account sign-in & setup */
+.google-button { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 0 12px; border: 1px solid #747775; border-radius: 12px; background: #ffffff; color: #1f1f1f; font: 500 14px/20px inherit; cursor: pointer; }
+.google-button:hover { background: #f7f8f8; }
+.auth-divider { display: flex; align-items: center; gap: 10px; color: #6d7f7b; font-size: 13px; }
+.auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: #e3ebe8; }
+.account-choices { display: grid; gap: 10px; margin-bottom: 18px; }
+.account-choice { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid #e3ebe8; border-radius: 14px; background: #fff; text-align: start; cursor: pointer; font: inherit; }
+.account-choice svg { width: 22px; height: 22px; color: #1d6b64; flex-shrink: 0; }
+.account-choice span { display: flex; flex-direction: column; gap: 2px; }
+.account-choice small { color: #6d7f7b; }
+.account-choice.active { border-color: #1d6b64; background: #eef7f5; box-shadow: 0 0 0 2px rgba(29, 107, 100, .15); }
+.auth-hint { color: #6d7f7b; }
+.auth-link-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; background: none; color: #6d7f7b; font: inherit; cursor: pointer; }
+.auth-link-button svg { width: 16px; height: 16px; }
+.invite-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.invite-panel select { min-height: 40px; padding: 0 10px; border: 1px solid #e3ebe8; border-radius: 10px; font: inherit; }
+.invite-code { padding: 8px 14px; border-radius: 10px; background: #eef7f5; font: 700 18px/1.2 monospace; letter-spacing: 2px; }
+.account-signout { display: flex; align-items: center; gap: 6px; width: 100%; margin-top: 8px; padding: 10px; border: 1px solid #e3ebe8; border-radius: 12px; background: #fff; color: #b3261e; font: inherit; cursor: pointer; }
+.account-signout svg { width: 16px; height: 16px; }
