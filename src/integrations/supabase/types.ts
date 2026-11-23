@@ -580,6 +580,8 @@ export type Database = {
         }
         Returns: undefined
       }
+      create_company: { Args: { p_name: string }; Returns: string }
+      create_company_invite: { Args: { p_role: string }; Returns: string }
       create_pharmacy_order: {
         Args: { p_cart: Json; p_details: Json }
         Returns: Json
@@ -588,12 +590,17 @@ export type Database = {
         Args: { p_method: string; p_order_id: string; p_paid_cents: number }
         Returns: undefined
       }
+      get_my_account: { Args: never; Returns: Json }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
         Returns: boolean
+      }
+      redeem_company_invite: {
+        Args: { p_code: string; p_full_name: string; p_phone: string }
+        Returns: Json
       }
     }
     Enums: {
