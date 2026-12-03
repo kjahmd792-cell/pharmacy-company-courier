@@ -31,6 +31,7 @@ const apps = [
   { title: "تطبيق الشركة", description: "الطلبات والمخزون والفواتير والتقارير في لوحة واحدة.", icon: Building2, tone: "teal", link: { to: "/company" } as const },
   { title: "بوابة الصيدلية", description: "كتالوج، سلة، متابعة الطلبات، وكشف حساب لحظي.", icon: Store, tone: "rose", link: { to: "/pharmacy" } as const },
   { title: "تطبيق المندوب", description: "مسار اليوم، إثبات التسليم برمز تحقق، وتحصيل نقدي.", icon: Truck, tone: "violet", link: { to: "/driver" } as const },
+  { title: "تطبيق المحصّل", description: "زيارات التحصيل، سندات القبض، وإيداع العهدة.", icon: Wallet, tone: "teal", link: { to: "/collector" } as const },
   { title: "الإدارة والصلاحيات", description: "أدوار الفريق، الفروع، العروض، والتكاملات.", icon: Users, tone: "amber", link: { to: "/company" } as const },
 ]
 
